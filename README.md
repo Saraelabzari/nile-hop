@@ -1,5 +1,7 @@
 # Nile Hop website
 
+**Live site:** https://nile-hop.vercel.app (Arabic: https://nile-hop.vercel.app/?lang=ar)
+
 Booking website for Nile Hop: electric golf car rides along Ahl Misr Walkway, Zamalek. Service starts 25 December 2026.
 
 ## What's in it
