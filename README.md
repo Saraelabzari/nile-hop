@@ -1,6 +1,6 @@
 # Nile Hop website
 
-**Live site:** https://nile-hop.vercel.app (Arabic: https://nile-hop.vercel.app/?lang=ar)
+**Live site:** https://nile-hop.vercel.app (opens in Arabic; English: https://nile-hop.vercel.app/?lang=en)
 
 Booking website for Nile Hop: electric golf car rides along Ahl Misr Walkway, Zamalek. Service starts 25 December 2026.
 
@@ -51,4 +51,4 @@ Served with GitHub Pages from the `main` branch (root folder).
 
 ## Languages
 
-The page is in English and Arabic. The button in the top bar switches language; the choice is remembered on that phone or computer. Open `?lang=ar` to start in Arabic.
+The page is in English and Arabic. The button in the top bar switches language; the choice is remembered on that phone or computer. The page opens in Arabic. Open `?lang=en` to start in English.
