@@ -425,12 +425,12 @@ $('v2').addEventListener('submit',e=>{e.preventDefault();
  if(!/^\S+@\S+\.\S+$/.test($('email').value)){$('e2').textContent=T('Enter a valid email.','اكتب بريد إلكتروني صحيح.');return;}
  $('e2').textContent='';createBooking();});
 const EASYKASH='https://www.easykash.net/Nile%20Hope/pay';
-// Each ride's EasyKash page: One Way picks a ticket count, Private Trip and VIP have the amount set; Kids uses its fixed 50 EGP page for one child, or the open-amount page for more.
+// Each ride's EasyKash page: One Way picks a ticket count, Private Trip and VIP have the amount set; Kids uses its fixed 50 EGP page, paid once per child.
 const EK_LINKS={ow:'https://www.easykash.net/FXW6633',pt:'https://www.easykash.net/RXU4325',vip:'https://www.easykash.net/WLY2347'};
-const EK_KIDS_ONE='https://www.easykash.net/FYW1072'; // Kids, fixed 50 EGP: fits a booking for one child
+const EK_KIDS_ONE='https://www.easykash.net/FYW1072'; // Kids, fixed 50 EGP: paid once per child
 const EK_FIXED={pt:1,vip:1}; // the amount is already set on these pages
-const kidsOne=()=>st.ride==='kids'&&Number($('riders').value)===1;
-const ekLink=()=>kidsOne()?EK_KIDS_ONE:(EK_LINKS[st.ride]||EASYKASH);
+const kidsN=()=>st.ride==='kids'?Number($('riders').value):0;
+const ekLink=()=>kidsN()?EK_KIDS_ONE:(EK_LINKS[st.ride]||EASYKASH);
 async function createBooking(){
  // Saves the booking so the Nile Hop team can see it, then shows how to pay on EasyKash.
  const btn=$('v2').querySelector('[type=submit]');btn.disabled=true;
@@ -450,7 +450,7 @@ function checkout(){
  $('ekBody').innerHTML=`<p class="ek-amt">${amt}</p><p class="ek-ref">${T('Booking number','رقم الحجز')} <b>${esc(st.id)}</b></p>
  <ol class="ek-steps">
  <li>${T('Tap <b>Open EasyKash</b>.','اضغط <b>افتح EasyKash</b>.')}</li>
- <li>${(EK_FIXED[st.ride]||kidsOne())?T(`The amount <b>${total()}</b> EGP is already filled in for you.`,`المبلغ <b>${total()}</b> جنيه مكتوب جاهز.`):EK_LINKS[st.ride]?T(`Choose <b>${$('riders').value}</b> One Way ticket(s), total <b>${total()}</b> EGP.`,`اختار <b>${$('riders').value}</b> تذكرة ذهاب فقط، الإجمالي <b>${total()}</b> جنيه.`):T(`Type the amount <b>${total()}</b> EGP.`,`اكتب المبلغ <b>${total()}</b> جنيه.`)}</li>
+ <li>${kidsN()>1?T(`Pay <b>50</b> EGP once for each child: <b>${kidsN()}</b> payments, <b>${total()}</b> EGP in total.`,`ادفع <b>50</b> جنيه مرة لكل طفل: <b>${kidsN()}</b> مرات، الإجمالي <b>${total()}</b> جنيه.`):(EK_FIXED[st.ride]||kidsN()===1)?T(`The amount <b>${total()}</b> EGP is already filled in for you.`,`المبلغ <b>${total()}</b> جنيه مكتوب جاهز.`):EK_LINKS[st.ride]?T(`Choose <b>${$('riders').value}</b> One Way ticket(s), total <b>${total()}</b> EGP.`,`اختار <b>${$('riders').value}</b> تذكرة ذهاب فقط، الإجمالي <b>${total()}</b> جنيه.`):T(`Type the amount <b>${total()}</b> EGP.`,`اكتب المبلغ <b>${total()}</b> جنيه.`)}</li>
  <li>${T('Use the same name and mobile number, then pay by card, Apple Pay, mobile wallet or Fawry.','اكتب نفس الاسم ورقم الموبايل، وادفع بالكارت أو Apple Pay أو محفظة الموبايل أو فوري.')}</li>
  <li>${T('Come back here and tap <b>I have paid</b>.','ارجع هنا واضغط <b>أنا دفعت</b>.')}</li></ol>
  <a class="btn y ek-open" href="${ekLink()}" target="_blank" rel="noopener">${T('Open EasyKash','افتح EasyKash')}</a>
