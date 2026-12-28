@@ -1,5 +1,8 @@
 {
   "name": "nile-hop",
   "private": true,
-  "type": "module"
+  "type": "module",
+  "dependencies": {
+    "postgres": "^3.4.12"
+  }
 }

@@ -5,7 +5,5 @@ export const PRICES = {
   pt:   { name: 'Private Trip',        price: 500,  perRider: false },
   vip:  { name: 'VIP Private Tour',    price: 1000, perRider: false },
 };
-
-// Real payments are on only when all Paymob settings are filled in on Vercel.
-export const paymobReady = () =>
-  Boolean(process.env.PAYMOB_SECRET_KEY && process.env.PAYMOB_PUBLIC_KEY && process.env.PAYMOB_INTEGRATION_IDS);
+// The EasyKash payment page customers are sent to.
+export const EASYKASH_URL = 'https://www.easykash.net/Nile%20Hope/pay';

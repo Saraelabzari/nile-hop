@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Nile Hop · Team</title>
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Outfit:wght@400;500;600;700&family=Cairo:wght@500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#F6F1E6,#111A28);--card:light-dark(#FFFFFF,#1A2740);--ink:light-dark(#22303F,#EEF2F7);--soft:light-dark(#5A6778,#AEBACB);--navy:#2E4766;--deep:#23364F;--sun:#F4C25B;--line:light-dark(#E3DDCF,#2C3B55);--ok:light-dark(#1E6B3A,#7FD6A0);--okbg:light-dark(#DDF1E4,#173A27);--wait:light-dark(#8A5A00,#F4C25B);--waitbg:light-dark(#FFF1D6,#3A2E12);--bad:light-dark(#A12A2A,#FF9C9C);--badbg:light-dark(#FBE1E1,#3D1C1C);--blue:light-dark(#1D4E89,#9CC3F5);--bluebg:light-dark(#E1ECFA,#1A2D4A)}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Outfit,system-ui,sans-serif}
+:lang(ar) body,html[lang=ar] body{font-family:Cairo,Outfit,sans-serif}
+header{background:var(--deep);color:#FAF4E6;display:flex;align-items:center;gap:14px;padding:10px 20px;flex-wrap:wrap}
+header .brand{display:flex;align-items:center;gap:10px;font:700 20px Fredoka,sans-serif;margin-inline-end:auto}
+header .brand img{width:36px;height:36px;border-radius:50%;background:#FAF4E6}
+header .brand span{color:var(--sun)}
+header .who{font-size:14px;color:#D5DEE9}
+button,.btn{font:600 15px inherit;font-family:inherit;border-radius:10px;border:1px solid transparent;padding:9px 14px;cursor:pointer;min-height:40px}
+.btn-n{background:var(--navy);color:#fff}.btn-y{background:var(--sun);color:#1C2A4A}.btn-g{background:transparent;color:inherit;border-color:currentColor}
+.btn-s{padding:5px 10px;min-height:32px;font-size:13px}
+.btn-red{background:transparent;color:var(--bad);border-color:var(--bad)}
+button:disabled{opacity:.5;cursor:default}
+header button{background:transparent;color:#FAF4E6;border-color:#FAF4E655}
+main{max-width:1200px;margin:0 auto;padding:22px 20px 60px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+.auth{max-width:420px;margin:40px auto}
+.auth h1{font:700 26px Fredoka,sans-serif;margin:0 0 4px}
+label{display:flex;flex-direction:column;gap:5px;font-size:14px;font-weight:600}
+input,select{font:16px inherit;font-family:inherit;padding:9px 11px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:42px}
+.form{display:flex;flex-direction:column;gap:12px}
+.err{color:var(--bad);font-size:14px;min-height:1em;margin:0}
+.okmsg{color:var(--ok);font-size:14px;margin:0}
+.note{color:var(--soft);font-size:14px;margin:0}
+nav.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:18px}
+nav.tabs button{background:var(--card);color:var(--ink);border-color:var(--line)}
+nav.tabs button[aria-selected=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.stat b{display:block;font:700 28px Outfit,sans-serif;font-variant-numeric:tabular-nums}
+.stat span{font-size:13px;color:var(--soft)}
+h2{font:700 20px Fredoka,sans-serif;margin:22px 0 10px}
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:end;margin-bottom:12px}
+.bar label{flex:1 1 150px}
+.tablewrap{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:14px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:start;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top;white-space:nowrap}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--soft);background:var(--card);position:sticky;top:0}
+td.num{font-variant-numeric:tabular-nums;text-align:end}
+tr:last-child td{border-bottom:0}
+.pill{display:inline-block;font-size:12px;font-weight:700;padding:2px 9px;border-radius:999px}
+.st-awaiting{background:var(--waitbg);color:var(--wait)}.st-claimed{background:var(--bluebg);color:var(--blue)}
+.st-paid{background:var(--okbg);color:var(--ok)}.st-used{background:var(--line);color:var(--soft)}.st-cancelled{background:var(--badbg);color:var(--bad)}
+.acts{display:flex;gap:6px;flex-wrap:wrap}
+.check{max-width:560px}
+.result{margin-top:16px;display:flex;flex-direction:column;gap:10px}
+.result .big{font:700 22px Outfit,sans-serif}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;font-size:15px}
+.kv span{color:var(--soft)}
+video{width:100%;max-width:420px;border-radius:12px;background:#000}
+.empty{padding:20px;color:var(--soft);text-align:center}
+</style>
+</head>
+<body>
+<header>
+<div class="brand"><img src="assets/logo.png" alt=""> Nile <span>Hop</span> · <small id="tTeam" style="font-family:Outfit,sans-serif;font-weight:500">Team</small></div>
+<span class="who" id="who"></span>
+<button type="button" id="lang">عربي</button>
+<button type="button" id="logout" hidden>Log out</button>
+</header>
+<main>
+<section id="vLoading" class="note">…</section>
+
+<section id="vOff" class="card auth" hidden>
+<h1 data-t="Not switched on yet|لسه متفعّلش"></h1>
+<p class="note" data-t="The bookings database isn't connected on Vercel yet.|قاعدة بيانات الحجوزات لسه متوصّلتش على Vercel."></p>
+</section>
+
+<form id="vLogin" class="card auth form" hidden novalidate>
+<h1 data-t="Team login|دخول الفريق"></h1>
+<label><span data-t="Email|البريد الإلكتروني"></span><input id="lEmail" type="email" autocomplete="username" required></label>
+<label><span data-t="Password|كلمة السر"></span><input id="lPass" type="password" autocomplete="current-password" required></label>
+<p class="err" id="lErr"></p>
+<button class="btn-n" type="submit" data-t="Log in|دخول"></button>
+</form>
+
+<form id="vSetup" class="card auth form" hidden novalidate>
+<h1 data-t="Create the first admin|إنشاء أول أدمن"></h1>
+<p class="note" data-t="Only works once, with the setup code you saved on Vercel as ADMIN_SETUP_CODE.|بتشتغل مرة واحدة بس، بكود الإعداد اللي حفظته على Vercel باسم ADMIN_SETUP_CODE."></p>
+<label><span data-t="Setup code|كود الإعداد"></span><input id="sCode" type="password" autocomplete="off" required></label>
+<label><span data-t="Your name|اسمك"></span><input id="sName" autocomplete="name" required></label>
+<label><span data-t="Email|البريد الإلكتروني"></span><input id="sEmail" type="email" autocomplete="username" required></label>
+<label><span data-t="Password (10+ characters)|كلمة السر (10 حروف أو أكتر)"></span><input id="sPass" type="password" autocomplete="new-password" required></label>
+<p class="err" id="sErr"></p>
+<button class="btn-n" type="submit" data-t="Create admin|إنشاء الأدمن"></button>
+</form>
+
+<section id="vApp" hidden>
+<nav class="tabs" role="tablist">
+<button type="button" role="tab" data-tab="overview" data-t="Overview|نظرة عامة"></button>
+<button type="button" role="tab" data-tab="bookings" data-t="Bookings|الحجوزات"></button>
+<button type="button" role="tab" data-tab="check" data-t="Check ticket|فحص تذكرة"></button>
+<button type="button" role="tab" data-tab="team" data-t="Team|الفريق" data-admin></button>
+<button type="button" role="tab" data-tab="activity" data-t="Activity|السجل" data-admin></button>
+</nav>
+
+<div id="tab-overview" class="tab">
+<div class="stats" id="stats"></div>
+<h2 data-t="Paid tickets by ride|التذاكر المدفوعة حسب الرحلة"></h2>
+<div class="tablewrap"><table id="byRide"></table></div>
+</div>
+
+<div id="tab-bookings" class="tab" hidden>
+<div class="bar">
+<label><span data-t="Search: name, phone or booking|بحث: الاسم أو الموبايل أو رقم الحجز"></span><input id="fQ" type="search"></label>
+<label style="flex:0 1 170px"><span data-t="Status|الحالة"></span><select id="fStatus"></select></label>
+<label style="flex:0 1 170px"><span data-t="Ride date|تاريخ الرحلة"></span><input id="fDate" type="date"></label>
+<button type="button" class="btn-g" id="fClear" data-t="Clear|مسح"></button>
+<a class="btn btn-y" id="exportBtn" href="/api/admin?view=export" data-t="Download Excel (CSV)|تحميل إكسل (CSV)" style="text-decoration:none;display:inline-flex;align-items:center"></a>
+</div>
+<p class="note" id="bCount" style="margin-bottom:8px"></p>
+<div class="tablewrap"><table id="bTable"></table></div>
+</div>
+
+<div id="tab-check" class="tab check" hidden>
+<form class="card form" id="cForm" novalidate>
+<label><span data-t="Booking number on the customer's ticket|رقم الحجز اللي على تذكرة العميل"></span><input id="cRef" placeholder="NH-ABC234" autocomplete="off" autocapitalize="characters"></label>
+<div class="acts"><button class="btn-n" type="submit" data-t="Check|افحص"></button><button class="btn-g" type="button" id="scanBtn" hidden data-t="Scan QR with camera|امسح الـ QR بالكاميرا"></button></div>
+<video id="cam" hidden playsinline muted></video>
+</form>
+<div class="result" id="cRes"></div>
+</div>
+
+<div id="tab-team" class="tab" hidden>
+<div class="tablewrap"><table id="uTable"></table></div>
+<h2 data-t="Add an account|إضافة حساب"></h2>
+<form class="card form" id="uForm" novalidate style="max-width:560px">
+<label><span data-t="Name|الاسم"></span><input id="uName" required></label>
+<label><span data-t="Email (used to log in)|البريد الإلكتروني (للدخول)"></span><input id="uEmail" type="email" required></label>
+<label><span data-t="Role|الصلاحية"></span><select id="uRole"><option value="staff"></option><option value="admin"></option></select></label>
+<label><span data-t="Password (10+ characters, share it with them in person)|كلمة السر (10 حروف أو أكتر، اديها لهم بنفسك)"></span><input id="uPass" type="password" autocomplete="new-password" required></label>
+<p class="err" id="uErr"></p>
+<button class="btn-n" type="submit" data-t="Add account|إضافة الحساب"></button>
+</form>
+<p class="note" style="margin-top:10px" data-t="Staff can see bookings, check tickets and mark them paid or used. Admins can also cancel bookings, manage accounts and see the activity log.|الموظف يقدر يشوف الحجوزات ويفحص التذاكر ويعلّمها مدفوعة أو مستخدمة. الأدمن كمان يقدر يلغي الحجوزات ويدير الحسابات ويشوف السجل."></p>
+</div>
+
+<div id="tab-activity" class="tab" hidden>
+<div class="tablewrap"><table id="aTable"></table></div>
+</div>
+</section>
+</main>
+<script>
+let LANG=(()=>{try{return localStorage.getItem('nh-admin-lang')||'en'}catch(_){return 'en'}})();
+const T=(en,ar)=>LANG==='ar'?ar:en;
+const $=id=>document.getElementById(id);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const egp=n=>Number(n||0).toLocaleString(T('en-EG','ar-EG'))+' '+T('EGP','جنيه');
+const dt=v=>v?new Date(v).toLocaleString(T('en-GB','ar-EG'),{timeZone:'Africa/Cairo',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):'';
+const dd=v=>v?new Date(String(v).slice(0,10)+'T12:00:00').toLocaleDateString(T('en-GB','ar-EG'),{weekday:'short',day:'numeric',month:'short'}):'';
+const STATUS={awaiting:['Awaiting payment','مستني الدفع'],claimed:['Says paid, check EasyKash','بيقول دفع، راجع EasyKash'],paid:['Paid','مدفوع'],used:['Used','مستخدمة'],cancelled:['Cancelled','ملغي']};
+const pill=s=>`<span class="pill st-${s}">${esc(T(...STATUS[s]))}</span>`;
+const ROLE={staff:['Staff','موظف'],admin:['Admin','أدمن']};
+let ME=null,TAB='overview';
+
+async function api(path,body){
+  const r=await fetch(path,body?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}:{cache:'no-store'});
+  let d={};try{d=await r.json()}catch(_){}
+  if(r.status===401&&!path.startsWith('/api/auth')){show('vLogin');ME=null;paintHead();}
+  return{ok:r.ok,status:r.status,...d};
+}
+function show(id){['vLoading','vOff','vLogin','vSetup','vApp'].forEach(v=>$(v).hidden=v!==id);}
+function paintStatic(){
+  document.documentElement.lang=LANG;document.documentElement.dir=LANG==='ar'?'rtl':'ltr';
+  document.querySelectorAll('[data-t]').forEach(el=>{const [en,ar]=el.dataset.t.split('|');el.textContent=T(en,ar);});
+  $('lang').textContent=LANG==='ar'?'English':'عربي';$('logout').textContent=T('Log out','خروج');$('tTeam').textContent=T('Team','الفريق');
+  $('fStatus').innerHTML=`<option value="">${T('All','الكل')}</option>`+Object.keys(STATUS).map(k=>`<option value="${k}">${esc(T(...STATUS[k]))}</option>`).join('');
+  const r=$('uRole').options;r[0].textContent=T(...ROLE.staff);r[1].textContent=T(...ROLE.admin);
+}
+function paintHead(){
+  $('who').textContent=ME?`${ME.name} · ${T(...ROLE[ME.role])}`:'';$('logout').hidden=!ME;
+  document.querySelectorAll('[data-admin]').forEach(b=>b.hidden=!ME||ME.role!=='admin');
+}
+async function boot(){
+  paintStatic();
+  const d=await api('/api/auth');
+  if(d.status===503||d.dbReady===false){show('vOff');return;}
+  if(d.user){ME=d.user;paintHead();show('vApp');openTab(TAB);}
+  else show(d.needsSetup?'vSetup':'vLogin');
+}
+$('lang').onclick=()=>{LANG=LANG==='ar'?'en':'ar';try{localStorage.setItem('nh-admin-lang',LANG)}catch(_){};paintStatic();paintHead();if(ME)openTab(TAB);};
+$('logout').onclick=async()=>{await api('/api/auth',{action:'logout'});ME=null;paintHead();show('vLogin');};
+$('vLogin').onsubmit=async e=>{e.preventDefault();$('lErr').textContent='';
+  const d=await api('/api/auth',{action:'login',email:$('lEmail').value,password:$('lPass').value});
+  if(!d.ok){$('lErr').textContent=d.error||T('Could not log in','الدخول مانجحش');return;}
+  $('lPass').value='';boot();};
+$('vSetup').onsubmit=async e=>{e.preventDefault();$('sErr').textContent='';
+  const d=await api('/api/auth',{action:'setup',code:$('sCode').value,name:$('sName').value,email:$('sEmail').value,password:$('sPass').value});
+  if(!d.ok){$('sErr').textContent=d.error||'Error';return;}
+  ['sCode','sPass'].forEach(i=>$(i).value='');boot();};
+
+document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>openTab(b.dataset.tab));
+function openTab(t){
+  TAB=t;document.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===t));
+  document.querySelectorAll('.tab').forEach(x=>x.hidden=x.id!=='tab-'+t);
+  ({overview:loadStats,bookings:loadBookings,check:()=>$('cRef').focus(),team:loadUsers,activity:loadActivity})[t]();
+}
+
+async function loadStats(){
+  const d=await api('/api/admin?view=stats');if(!d.ok)return;
+  const cards=[[d.booked_today,T('Bookings made today','حجوزات النهارده')],[d.to_check,T('Waiting for payment check','مستنية مراجعة الدفع')],[egp(d.paid_today),T('Paid today','المدفوع النهارده')],[d.used_today,T('Tickets used today','تذاكر اتستخدمت النهارده')],[egp(d.paid_all),T('Paid in total','إجمالي المدفوع')]];
+  $('stats').innerHTML=cards.map(([v,l])=>`<div class="stat"><b>${esc(v)}</b><span>${esc(l)}</span></div>`).join('');
+  $('byRide').innerHTML=`<tr><th>${T('Ride','الرحلة')}</th><th style="text-align:end">${T('Tickets','التذاكر')}</th><th style="text-align:end">${T('Riders','الأفراد')}</th><th style="text-align:end">${T('Total','الإجمالي')}</th></tr>`+
+    (d.byRide.length?d.byRide.map(r=>`<tr><td>${esc(r.name)}</td><td class="num">${r.tickets}</td><td class="num">${r.riders}</td><td class="num">${egp(r.egp)}</td></tr>`).join(''):`<tr><td colspan="4" class="empty">${T('No paid tickets yet','لسه مفيش تذاكر مدفوعة')}</td></tr>`);
+}
+
+let bTimer;
+['fQ','fStatus','fDate'].forEach(i=>$(i).addEventListener('input',()=>{clearTimeout(bTimer);bTimer=setTimeout(loadBookings,250);}));
+$('fClear').onclick=()=>{$('fQ').value='';$('fStatus').value='';$('fDate').value='';loadBookings();};
+function filters(){return new URLSearchParams({status:$('fStatus').value,q:$('fQ').value,date:$('fDate').value});}
+function actions(r){
+  const a=[];
+  if(r.status==='awaiting'||r.status==='claimed')a.push(`<button class="btn-n btn-s" data-act="paid" data-ref="${esc(r.ref)}">${T('Mark paid','علّم مدفوع')}</button>`);
+  if(r.status==='paid')a.push(`<button class="btn-y btn-s" data-act="used" data-ref="${esc(r.ref)}">${T('Mark used','علّم مستخدمة')}</button>`);
+  if(ME.role==='admin'&&r.status!=='cancelled')a.push(`<button class="btn-red btn-s" data-act="cancel" data-ref="${esc(r.ref)}">${T('Cancel','إلغاء')}</button>`);
+  if(ME.role==='admin'&&r.status!=='awaiting')a.push(`<button class="btn-g btn-s" data-act="reopen" data-ref="${esc(r.ref)}">${T('Reopen','إرجاع')}</button>`);
+  return `<div class="acts">${a.join('')}</div>`;
+}
+function by(r){return [r.paid_by_name?T('Paid ✓ ','دفع ✓ ')+esc(r.paid_by_name)+' '+esc(dt(r.paid_at)):'' ,r.used_by_name?T('Used ✓ ','استخدام ✓ ')+esc(r.used_by_name)+' '+esc(dt(r.used_at)):''].filter(Boolean).join('<br>');}
+async function loadBookings(){
+  const f=filters();$('exportBtn').href='/api/admin?view=export&'+f;
+  const d=await api('/api/admin?view=bookings&'+f);if(!d.ok)return;
+  $('bCount').textContent=T(`${d.rows.length} booking(s)`,`${d.rows.length} حجز`)+(d.rows.length>=300?T(' (latest 300, use search to narrow)',' (آخر 300، استخدم البحث)'):'');
+  $('bTable').innerHTML=`<tr><th>${T('Booking','الحجز')}</th><th>${T('Booked','اتحجز')}</th><th>${T('Ride date','تاريخ الرحلة')}</th><th>${T('Ride','الرحلة')}</th><th style="text-align:end">${T('Riders','الأفراد')}</th><th>${T('Customer','العميل')}</th><th style="text-align:end">${T('Total','الإجمالي')}</th><th>${T('Status','الحالة')}</th><th>${T('Checked by','راجعه')}</th><th></th></tr>`+
+   (d.rows.length?d.rows.map(r=>`<tr><td><b>${esc(r.ref)}</b></td><td>${esc(dt(r.created_at))}</td><td>${esc(dd(r.ride_date))}</td><td>${esc(r.ride_name)}</td><td class="num">${r.riders}</td><td>${esc(r.name)}<br><a href="tel:${esc(r.phone)}" style="color:inherit">${esc(r.phone)}</a></td><td class="num">${egp(r.total)}</td><td>${pill(r.status)}</td><td style="font-size:12px">${by(r)}</td><td>${actions(r)}</td></tr>`).join(''):`<tr><td colspan="10" class="empty">${T('No bookings match','مفيش حجوزات مطابقة')}</td></tr>`);
+}
+document.addEventListener('click',async e=>{
+  const b=e.target.closest('[data-act]');if(!b)return;
+  const act=b.dataset.act,ref=b.dataset.ref;
+  const ask={paid:T(`Did you find the EasyKash payment for ${ref}?`,`لقيت دفعة EasyKash للحجز ${ref}؟`),cancel:T(`Cancel booking ${ref}?`,`إلغاء الحجز ${ref}؟`),reopen:T(`Set ${ref} back to awaiting payment?`,`ترجيع ${ref} لمستني الدفع؟`)}[act];
+  if(ask&&!confirm(ask))return;
+  b.disabled=true;const d=await api('/api/admin',{action:act,ref});
+  if(!d.ok)alert(d.error||'Error');
+  if(TAB==='check')lookup(ref);else loadBookings();
+});
+
+$('cForm').onsubmit=e=>{e.preventDefault();lookup($('cRef').value);};
+async function lookup(ref){
+  ref=String(ref||'').trim();if(!ref)return;
+  const d=await api('/api/admin?view=lookup&ref='+encodeURIComponent(ref));if(!d.ok)return;
+  const r=d.row;
+  if(!r){$('cRes').innerHTML=`<div class="card"><p class="big" style="color:var(--bad)">${T('No booking with this number','مفيش حجز بالرقم ده')}</p><p class="note">${T('Check the number, or the ticket may be a paper ticket from a booklet.','راجع الرقم، أو ممكن تكون تذكرة ورق من الدفتر.')}</p></div>`;return;}
+  const msg={awaiting:T('Not paid yet','لسه مدفعش'),claimed:T('Customer says paid: check EasyKash before the ride','العميل بيقول دفع: راجع EasyKash قبل الرحلة'),paid:T('Paid: OK to ride','مدفوع: يركب'),used:T('Already used','اتستخدمت قبل كده'),cancelled:T('Cancelled','ملغي')}[r.status];
+  const col={paid:'var(--ok)',used:'var(--bad)',cancelled:'var(--bad)'}[r.status]||'var(--wait)';
+  $('cRes').innerHTML=`<div class="card result"><p class="big" style="color:${col};margin:0">${esc(msg)}</p>
+  <div class="kv"><span>${T('Booking','الحجز')}</span><b>${esc(r.ref)}</b><span>${T('Ride','الرحلة')}</span><b>${esc(r.ride_name)}</b><span>${T('Date','التاريخ')}</span><b>${esc(dd(r.ride_date))}</b><span>${T('Riders','الأفراد')}</span><b>${r.riders}</b><span>${T('Customer','العميل')}</span><b>${esc(r.name)} · ${esc(r.phone)}</b><span>${T('Total','الإجمالي')}</span><b>${egp(r.total)}</b><span>${T('Status','الحالة')}</span><b>${pill(r.status)}</b></div>
+  <p class="note" style="font-size:13px">${by(r)}</p>${actions(r)}</div>`;
+}
+// Camera scanning, where the phone's browser supports it (Chrome on Android does).
+if('BarcodeDetector' in window){$('scanBtn').hidden=false;}
+let stream;
+$('scanBtn').onclick=async()=>{
+  if(stream){stopCam();return;}
+  try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}});}catch(_){alert(T('Camera not available','الكاميرا مش متاحة'));return;}
+  const v=$('cam');v.srcObject=stream;v.hidden=false;await v.play();
+  const det=new BarcodeDetector({formats:['qr_code']});
+  const tick=async()=>{if(!stream)return;try{const c=await det.detect(v);if(c[0]){const ref=c[0].rawValue.replace(/^NILEHOP\|/,'').split('|')[0];$('cRef').value=ref;stopCam();lookup(ref);return;}}catch(_){}requestAnimationFrame(tick);};
+  tick();
+};
+function stopCam(){stream?.getTracks().forEach(t=>t.stop());stream=null;$('cam').hidden=true;}
+
+async function loadUsers(){
+  const d=await api('/api/admin?view=users');if(!d.ok)return;
+  $('uTable').innerHTML=`<tr><th>${T('Name','الاسم')}</th><th>${T('Email','البريد')}</th><th>${T('Role','الصلاحية')}</th><th>${T('Last login','آخر دخول')}</th><th>${T('Status','الحالة')}</th><th></th></tr>`+
+   d.rows.map(u=>{const me=u.id===ME.id;return `<tr><td><b>${esc(u.name)}</b>${me?T(' (you)',' (أنت)'):''}</td><td>${esc(u.email)}</td><td>${esc(T(...ROLE[u.role]))}</td><td>${esc(dt(u.last_login))||'—'}</td><td>${u.active?`<span class="pill st-paid">${T('Active','نشط')}</span>`:`<span class="pill st-cancelled">${T('Disabled','موقوف')}</span>`}</td>
+   <td><div class="acts">${me?'':`<button class="btn-g btn-s" data-u="active" data-id="${u.id}" data-v="${!u.active}">${u.active?T('Disable','إيقاف'):T('Enable','تفعيل')}</button><button class="btn-g btn-s" data-u="role" data-id="${u.id}" data-v="${u.role==='admin'?'staff':'admin'}">${u.role==='admin'?T('Make staff','خليه موظف'):T('Make admin','خليه أدمن')}</button>`}<button class="btn-g btn-s" data-u="password" data-id="${u.id}">${T('New password','كلمة سر جديدة')}</button></div></td></tr>`}).join('');
+}
+$('uTable').addEventListener('click',async e=>{
+  const b=e.target.closest('[data-u]');if(!b)return;const id=b.dataset.id;let body;
+  if(b.dataset.u==='active')body={action:'set-active',id,active:b.dataset.v==='true'};
+  if(b.dataset.u==='role')body={action:'set-role',id,role:b.dataset.v};
+  if(b.dataset.u==='password'){const p=prompt(T('New password (10+ characters):','كلمة السر الجديدة (10 حروف أو أكتر):'));if(!p)return;body={action:'set-password',id,password:p};}
+  const d=await api('/api/admin',body);if(!d.ok)alert(d.error||'Error');else if(b.dataset.u==='password')alert(T('Password changed. They are logged out everywhere.','كلمة السر اتغيرت، واتعمله خروج من كل الأجهزة.'));
+  loadUsers();
+});
+$('uForm').onsubmit=async e=>{e.preventDefault();$('uErr').textContent='';
+  const d=await api('/api/admin',{action:'add-user',name:$('uName').value,email:$('uEmail').value,role:$('uRole').value,password:$('uPass').value});
+  if(!d.ok){$('uErr').textContent=d.error||'Error';return;}
+  $('uForm').reset();loadUsers();};
+
+async function loadActivity(){
+  const d=await api('/api/admin?view=activity');if(!d.ok)return;
+  $('aTable').innerHTML=`<tr><th>${T('When','الوقت')}</th><th>${T('Who','مين')}</th><th>${T('What','إيه')}</th><th>${T('Booking','الحجز')}</th><th>${T('Details','تفاصيل')}</th></tr>`+
+   (d.rows.length?d.rows.map(a=>`<tr><td>${esc(dt(a.at))}</td><td>${esc(a.who||T('Website','الموقع'))}</td><td>${esc(a.action)}</td><td>${esc(a.booking_ref||'')}</td><td>${esc(a.detail||'')}</td></tr>`).join(''):`<tr><td colspan="5" class="empty">—</td></tr>`);
+}
+boot();
+</script>
+</body>
+</html>
