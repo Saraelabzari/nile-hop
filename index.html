@@ -76,6 +76,23 @@ nav ul a:hover{color:var(--sun)}
 <p>Electric golf cars along Ahl Misr Walkway: take a One Way Trip for 100 EGP per rider (children under 8 ride for half price), a Private Trip for your group, or a one-hour VIP Private Tour. Service starts 25 Dec 2026.</p>
 <div class="acts"><a class="btn y" href="#book">Book your ride</a><a class="btn g" href="#rides">See ride types</a></div>
 </div>
+<style>
+/* Hero car driving: the road and speed lines move, wheels turn, the car rides gently. Still for people who ask for less motion. */
+.scene .road{animation:nhRoad .6s linear infinite}
+@keyframes nhRoad{to{stroke-dashoffset:52}}
+.scene .car{animation:nhRide .5s ease-in-out infinite alternate}
+@keyframes nhRide{to{transform:translateY(-2.5px)}}
+.scene .wheel{transform-box:fill-box;transform-origin:center;animation:nhSpin .55s linear infinite}
+@keyframes nhSpin{to{transform:rotate(360deg)}}
+.scene .speed path{animation:nhSpeed 1s linear infinite}
+.scene .speed path:nth-child(2){animation-delay:-.35s}.scene .speed path:nth-child(3){animation-delay:-.7s}
+@keyframes nhSpeed{0%{transform:translateX(30px);opacity:0}30%{opacity:1}100%{transform:translateX(-90px);opacity:0}}
+.scene .boat{animation:nhBoat 9s ease-in-out infinite alternate}
+@keyframes nhBoat{to{transform:translate(-28px,2px)}}
+.scene .shimmer{animation:nhShim 3s ease-in-out infinite alternate}
+@keyframes nhShim{to{transform:translateX(-14px);opacity:.3}}
+@media (prefers-reduced-motion:reduce){.scene .road,.scene .car,.scene .wheel,.scene .speed path,.scene .boat,.scene .shimmer{animation:none}.scene .speed{display:none}}
+</style>
 <svg class="scene" viewBox="0 0 720 440" role="img" aria-label="Illustration: a Nile Hop golf car driving along the Nile at sunset, with palm trees and a felucca sailboat on the river">
 <defs>
 <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3D5A80"/><stop offset="1" stop-color="#F6D7A0"/></linearGradient>
@@ -87,14 +104,15 @@ nav ul a:hover{color:var(--sun)}
 <path d="M0 236 L80 228 L130 236 L210 222 L300 234 L380 226 L470 238 L560 224 L640 234 L720 228 V260 H0 Z" fill="#8FA5BC" opacity=".7"/>
 <path d="M120 236 L150 196 L180 236 Z" fill="#C9A46E" opacity=".6"/><path d="M170 236 L192 206 L214 236 Z" fill="#C9A46E" opacity=".5"/>
 <rect x="0" y="250" width="720" height="110" fill="url(#riv)"/>
-<path d="M410 262 h120 M440 276 h60 M380 290 h150" stroke="#F4C25B" stroke-width="4" stroke-linecap="round" opacity=".55"/>
-<g><path d="M250 282 Q285 300 330 282 L322 296 Q285 306 258 296 Z" fill="#FAF4E6"/><path d="M290 282 L292 196 L330 276 Z" fill="#FAF4E6"/><path d="M292 196 L262 276 L288 278 Z" fill="#E9DFC9"/><path d="M291 196 V284" stroke="#6B4E2E" stroke-width="3"/></g>
+<path class="shimmer" d="M410 262 h120 M440 276 h60 M380 290 h150" stroke="#F4C25B" stroke-width="4" stroke-linecap="round" opacity=".55"/>
+<g class="boat"><path d="M250 282 Q285 300 330 282 L322 296 Q285 306 258 296 Z" fill="#FAF4E6"/><path d="M290 282 L292 196 L330 276 Z" fill="#FAF4E6"/><path d="M292 196 L262 276 L288 278 Z" fill="#E9DFC9"/><path d="M291 196 V284" stroke="#6B4E2E" stroke-width="3"/></g>
 <g fill="#2D4A3A"><path d="M610 250 q4 -60 -6 -110" stroke="#6B4E2E" stroke-width="7" fill="none"/><path d="M604 140 q-40 -6 -62 18 q34 -6 62 -12 q-20 22 -26 46 q24 -22 28 -48 q18 18 46 22 q-18 -24 -42 -30 q30 -10 52 0 q-26 -18 -58 4z"/><path d="M60 250 q-2 -50 8 -92" stroke="#6B4E2E" stroke-width="6" fill="none"/><path d="M68 158 q-34 -4 -52 16 q28 -6 52 -10 q-16 18 -20 38 q20 -18 22 -40 q16 14 38 18 q-16 -20 -36 -26 q26 -8 44 0 q-22 -14 -48 4z"/></g>
 <rect x="0" y="356" width="720" height="84" fill="#D9C7A3"/>
 <rect x="0" y="352" width="720" height="10" fill="#B89C6E"/>
-<path d="M0 404 H720" stroke="#FAF4E6" stroke-width="5" stroke-dasharray="30 22"/>
+<path class="road" d="M0 404 H720" stroke="#FAF4E6" stroke-width="5" stroke-dasharray="30 22"/>
+<g class="speed" stroke="#FAF4E6" stroke-width="4" stroke-linecap="round" opacity=".7"><path d="M150 300 h46"/><path d="M128 330 h64"/><path d="M160 360 h36"/></g>
 <ellipse cx="380" cy="412" rx="190" ry="10" fill="#000" opacity=".18"/>
-<g>
+<g class="car">
 <rect x="232" y="232" width="296" height="22" rx="10" fill="#2E4766"/>
 <text x="374" y="249" text-anchor="end" font-family="Fredoka,sans-serif" font-weight="600" font-size="16" fill="#FAF4E6">Nile</text>
 <text x="380" y="249" font-family="Fredoka,sans-serif" font-weight="600" font-size="16" fill="#F4C25B">Hop</text>
@@ -108,8 +126,8 @@ nav ul a:hover{color:var(--sun)}
 <rect x="216" y="342" width="352" height="48" rx="20" fill="#2E4766"/>
 <rect x="220" y="346" width="344" height="18" rx="14" fill="#FAF4E6"/>
 <rect x="216" y="364" width="352" height="5" fill="#F4C25B"/>
-<circle cx="280" cy="392" r="22" fill="#1A2638"/><circle cx="280" cy="392" r="9" fill="#FAF4E6"/>
-<circle cx="510" cy="392" r="22" fill="#1A2638"/><circle cx="510" cy="392" r="9" fill="#FAF4E6"/>
+<g class="wheel"><circle cx="280" cy="392" r="22" fill="#1A2638"/><path d="M264 392 H296 M280 376 V408" stroke="#3A4C66" stroke-width="4"/><circle cx="280" cy="392" r="9" fill="#FAF4E6"/><circle cx="280" cy="392" r="3" fill="#2E4766"/></g>
+<g class="wheel"><circle cx="510" cy="392" r="22" fill="#1A2638"/><path d="M494 392 H526 M510 376 V408" stroke="#3A4C66" stroke-width="4"/><circle cx="510" cy="392" r="9" fill="#FAF4E6"/><circle cx="510" cy="392" r="3" fill="#2E4766"/></g>
 </g>
 </svg>
 </div>
@@ -262,6 +280,9 @@ input,select{font:16px Outfit,sans-serif;min-height:48px;padding:0 14px;border-r
 .ek-amt{font:700 34px Outfit,sans-serif;color:var(--ink);text-align:center;margin:0}
 .ek-ref{text-align:center;font-size:14px;color:var(--soft);margin:-6px 0 0}
 .ek-steps{margin:0;padding-inline-start:22px;display:flex;flex-direction:column;gap:8px;font-size:15px}
+.ek-back{background:#FFF1D6;color:#7A4E00;border-radius:12px;padding:10px 14px;margin:0;font-weight:700;text-align:center}
+@keyframes ekpulse{0%,100%{box-shadow:0 0 0 0 rgba(244,194,91,.9)}50%{box-shadow:0 0 0 10px rgba(244,194,91,0)}}
+.pulse{animation:ekpulse 1.2s ease-in-out 4}
 .ek-open{display:flex;justify-content:center;text-decoration:none;width:100%;box-sizing:border-box}
 .wait{background:#FFF1D6;color:#8A5A00;font-weight:700;font-size:13px;padding:3px 10px;border-radius:999px;margin-inline-start:6px}
 .pm .body{padding:20px;display:flex;flex-direction:column;gap:14px}
@@ -402,7 +423,7 @@ function summary(){
  document.querySelectorAll('#pick button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.ride===st.ride));
 }
 function go(n){
- st.step=n;[1,2,3,4].forEach(i=>$('v'+i).hidden=i!==n);
+ st.step=n;keepBooking();[1,2,3,4].forEach(i=>$('v'+i).hidden=i!==n);
  [...$('steps').children].forEach((s,i)=>{s.className=i+1===n?'on':i+1<n?'done':''});
  if(n===3)checkout();
  save();
@@ -455,8 +476,15 @@ function checkout(){
  <li>${T('Come back here and tap <b>I have paid</b>.','ارجع هنا واضغط <b>أنا دفعت</b>.')}</li></ol>
  <a class="btn y ek-open" href="${ekLink()}" target="_blank" rel="noopener">${T('Open EasyKash','افتح EasyKash')}</a>
  <p class="lock" style="margin:0">${T('EasyKash may add a small fee. Keep your EasyKash receipt.','ممكن EasyKash يضيف رسوم بسيطة. احتفظ بإيصال EasyKash.')}</p>
- <button class="btn n" type="submit" style="width:100%">${T('I have paid, show my ticket','أنا دفعت، اعرض تذكرتي')}</button>`;
+ <p class="ek-back" id="ekBack" hidden>${T('Finished paying on EasyKash? Tap the button below to get your ticket.','خلصت الدفع على EasyKash؟ اضغط الزرار اللي تحت عشان تاخد تذكرتك.')}</p>
+ <button class="btn n" type="submit" style="width:100%">${T('I have paid, show my ticket','أنا دفعت، اعرض تذكرتي')}</button>
+ <p class="lock" style="margin:0">${T('Your booking is saved on this phone. If you close this page, open nile-hop.vercel.app again to come back here.','حجزك محفوظ على الموبايل ده. لو قفلت الصفحة، افتح nile-hop.vercel.app تاني وهترجع هنا.')}</p>`;
 }
+let leftToPay=false;
+document.addEventListener('click',e=>{if(e.target.closest('.ek-open'))leftToPay=true;});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&leftToPay&&st.step===3){
+ const b=$('v3').querySelector('[type=submit]');if(!b)return;
+ $('ekBack')?.removeAttribute('hidden');b.scrollIntoView({behavior:'smooth',block:'center'});b.classList.add('pulse');}});
 $('v3').addEventListener('submit',e=>{e.preventDefault();
  if(st.saved)fetch('/api/book',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'claim',ref:st.id})}).catch(()=>{});
  st.method='easykash';ticket();go(4);});
@@ -474,7 +502,7 @@ function ticket(){
  <div><span class="lab">${T('Booking','رقم الحجز')}</span><b>${esc(st.id)}</b><span class="lab">${T('Name','الاسم')}</span><b>${esc($('name').value.trim())}</b><span class="lab">${T('People · paid by','الأفراد · طريقة الدفع')}</span><b>${n} · ${pay}</b><span class="lab">${T('Ride','الرحلة')}</span><b>${esc(RW(r))}</b><span class="lab">${T('Total','الإجمالي')}</span><b>${egp(total())} <span class="wait">${T('Payment being checked','جاري مراجعة الدفع')}</span></b></div></div>
  </div>`;
 }
-$('again').addEventListener('click',()=>{$('v1').reset();$('v2').reset();$('date').value=ymd(d);$('riders').value='2';summary();go(1);});
+$('again').addEventListener('click',()=>{dropBooking();$('v1').reset();$('v2').reset();$('date').value=ymd(d);$('riders').value='2';summary();go(1);});
 const ORIG=new Map(),OATTR=new Map();
 function applyStatic(){
  const root=document.documentElement;root.lang=LANG;root.dir=LANG==='ar'?'rtl':'ltr';
@@ -490,9 +518,23 @@ function setLang(l){LANG=l;try{localStorage.setItem('nilehop-lang',l)}catch(_){}
 $('langBtn').addEventListener('click',()=>setLang(LANG==='ar'?'en':'ar'));
 applyStatic();
 const KEEP=['date','riders','name','phone','email'];
+const PEND='nilehop-booking';
+// Keeps the booking on this phone from the payment step on, for 3 days, so leaving for EasyKash never loses it.
+function keepBooking(){try{
+ if(st.step>=3&&st.id)localStorage.setItem(PEND,JSON.stringify({ride:st.ride,step:st.step,id:st.id,num:st.num,saved:st.saved,method:st.method,at:Date.now(),f:Object.fromEntries(KEEP.map(i=>[i,$(i).value]))}));
+}catch(_){}}
+function dropBooking(){try{localStorage.removeItem(PEND)}catch(_){}}
+function pendingBooking(){try{const b=JSON.parse(localStorage.getItem(PEND)||'null');return b&&b.id&&Date.now()-b.at<3*864e5&&RIDES.some(r=>r.id===b.ride)?b:null}catch(_){return null}}
 function save(){window.claude?.hot?.snapshot?.(()=>({ride:st.ride,step:Math.min(st.step,2),f:Object.fromEntries(KEEP.map(i=>[i,$(i).value]))}));}
 document.addEventListener('input',save);document.addEventListener('change',save);
-function start(data){if(data&&data.ride&&RIDES.some(r=>r.id===data.ride))st.ride=data.ride;if(data&&data.f)KEEP.forEach(i=>{if(data.f[i]!=null)$(i).value=data.f[i];});summary();go(data&&data.step?data.step:1);}
+function resume(b,paid){
+ st.ride=b.ride;KEEP.forEach(i=>{if(b.f&&b.f[i]!=null)$(i).value=b.f[i];});Object.assign(st,{id:b.id,num:b.num,saved:b.saved,method:b.method||'easykash'});summary();
+ if(b.step>=4){ticket();go(4);}else if(paid){$('v3').requestSubmit();}else{go(3);}
+ document.getElementById('book')?.scrollIntoView({behavior:'smooth'});
+}
+function start(data){
+ const b=pendingBooking(),q=new URLSearchParams(location.search);
+ if(b){resume(b,q.has('paid'));return;}if(data&&data.ride&&RIDES.some(r=>r.id===data.ride))st.ride=data.ride;if(data&&data.f)KEEP.forEach(i=>{if(data.f[i]!=null)$(i).value=data.f[i];});summary();go(data&&data.step?data.step:1);}
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
 }
 </script>
