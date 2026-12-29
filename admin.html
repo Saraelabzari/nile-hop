@@ -234,7 +234,7 @@ async function loadBookings(){
   const d=await api('/api/admin?view=bookings&'+f);if(!d.ok)return;
   $('bCount').textContent=T(`${d.rows.length} booking(s)`,`${d.rows.length} حجز`)+(d.rows.length>=300?T(' (latest 300, use search to narrow)',' (آخر 300، استخدم البحث)'):'');
   $('bTable').innerHTML=`<tr><th>${T('Booking','الحجز')}</th><th>${T('Booked','اتحجز')}</th><th>${T('Ride date','تاريخ الرحلة')}</th><th>${T('Ride','الرحلة')}</th><th style="text-align:end">${T('Riders','الأفراد')}</th><th>${T('Customer','العميل')}</th><th style="text-align:end">${T('Total','الإجمالي')}</th><th>${T('Status','الحالة')}</th><th>${T('Checked by','راجعه')}</th><th></th></tr>`+
-   (d.rows.length?d.rows.map(r=>`<tr><td><b>${esc(r.ref)}</b></td><td>${esc(dt(r.created_at))}</td><td>${esc(dd(r.ride_date))}</td><td>${esc(r.ride_name)}</td><td class="num">${r.riders}</td><td>${esc(r.name)}<br><a href="tel:${esc(r.phone)}" style="color:inherit">${esc(r.phone)}</a></td><td class="num">${egp(r.total)}</td><td>${pill(r.status)}</td><td style="font-size:12px">${by(r)}</td><td>${actions(r)}</td></tr>`).join(''):`<tr><td colspan="10" class="empty">${T('No bookings match','مفيش حجوزات مطابقة')}</td></tr>`);
+   (d.rows.length?d.rows.map(r=>`<tr><td><b>${esc(r.ref)}</b></td><td>${esc(dt(r.created_at))}</td><td>${esc(dd(r.ride_date))}</td><td>${esc(r.ride_name)}</td><td class="num">${r.riders}</td><td>${r.name?esc(r.name)+'<br>':''}<a href="tel:${esc(r.phone)}" style="color:inherit">${esc(r.phone)}</a></td><td class="num">${egp(r.total)}</td><td>${pill(r.status)}</td><td style="font-size:12px">${by(r)}</td><td>${actions(r)}</td></tr>`).join(''):`<tr><td colspan="10" class="empty">${T('No bookings match','مفيش حجوزات مطابقة')}</td></tr>`);
 }
 document.addEventListener('click',async e=>{
   const b=e.target.closest('[data-act]');if(!b)return;
@@ -255,7 +255,7 @@ async function lookup(ref){
   const msg={awaiting:T('Not paid yet','لسه مدفعش'),claimed:T('Customer says paid: check EasyKash before the ride','العميل بيقول دفع: راجع EasyKash قبل الرحلة'),paid:T('Paid: OK to ride','مدفوع: يركب'),used:T('Already used','اتستخدمت قبل كده'),cancelled:T('Cancelled','ملغي')}[r.status];
   const col={paid:'var(--ok)',used:'var(--bad)',cancelled:'var(--bad)'}[r.status]||'var(--wait)';
   $('cRes').innerHTML=`<div class="card result"><p class="big" style="color:${col};margin:0">${esc(msg)}</p>
-  <div class="kv"><span>${T('Booking','الحجز')}</span><b>${esc(r.ref)}</b><span>${T('Ride','الرحلة')}</span><b>${esc(r.ride_name)}</b><span>${T('Date','التاريخ')}</span><b>${esc(dd(r.ride_date))}</b><span>${T('Riders','الأفراد')}</span><b>${r.riders}</b><span>${T('Customer','العميل')}</span><b>${esc(r.name)} · ${esc(r.phone)}</b><span>${T('Total','الإجمالي')}</span><b>${egp(r.total)}</b><span>${T('Status','الحالة')}</span><b>${pill(r.status)}</b></div>
+  <div class="kv"><span>${T('Booking','الحجز')}</span><b>${esc(r.ref)}</b><span>${T('Ride','الرحلة')}</span><b>${esc(r.ride_name)}</b><span>${T('Date','التاريخ')}</span><b>${esc(dd(r.ride_date))}</b><span>${T('Riders','الأفراد')}</span><b>${r.riders}</b><span>${T('Customer','العميل')}</span><b>${r.name?esc(r.name)+' · ':''}${esc(r.phone)}</b><span>${T('Total','الإجمالي')}</span><b>${egp(r.total)}</b><span>${T('Status','الحالة')}</span><b>${pill(r.status)}</b></div>
   <p class="note" style="font-size:13px">${by(r)}</p>${actions(r)}</div>`;
 }
 // Camera scanning, where the phone's browser supports it (Chrome on Android does).
