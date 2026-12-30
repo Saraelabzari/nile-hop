@@ -45,12 +45,14 @@ h2{margin:0;font-size:17px;color:var(--navy)}
 .note{margin:0;text-align:center;color:var(--soft);font-size:13px}
 .ways{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
 .ways span{background:#fff;border:1px solid var(--line);border-radius:999px;padding:4px 10px;font-size:12px;color:var(--soft)}
-.contact{background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:14px;text-align:center;display:flex;flex-direction:column;gap:8px;margin-top:6px}
-.contact h2{font-size:16px}
-.cnum{margin:0;font:700 22px Outfit,sans-serif;color:var(--navy);letter-spacing:.5px}
-.cbtns{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.cbtn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:46px;border-radius:12px;text-decoration:none;font-weight:700;font-size:15px}
-.cbtn.call{background:var(--navy);color:var(--cream)}.cbtn.wa{background:#1F8F4E;color:#fff}
+.contact{display:flex;align-items:center;gap:12px;background:var(--navy);border-radius:16px;padding:10px 12px;margin-top:6px;color:var(--cream)}
+.contact .ctext{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.25;text-align:start}
+.contact h2{font-size:12px;font-weight:600;color:var(--sun);margin:0}
+.cnum{margin:0;font:700 18px Outfit,sans-serif;color:var(--cream);letter-spacing:.5px;white-space:nowrap}
+.cbtns{display:flex;gap:8px}
+.cbtn{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;text-decoration:none}
+.cbtn.wa{background:var(--sun);color:var(--navy)}.cbtn.call{background:transparent;color:var(--cream);border:1.5px solid #FAF4E680}
+.cbtn span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 footer{text-align:center;color:var(--soft);font-size:12px;padding:0 16px 18px;display:flex;flex-direction:column;align-items:center;gap:10px}
 .teamlink{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--soft);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:4px 12px}
 </style>
@@ -98,12 +100,8 @@ footer{text-align:center;color:var(--soft);font-size:12px;padding:0 16px 18px;di
 <p class="note" id="note"></p>
 <div class="ways" id="ways"></div>
 <section class="contact" aria-labelledby="cTitle">
-<h2 id="cTitle"></h2>
-<p class="cnum" dir="ltr">0112 906 0697</p>
-<div class="cbtns">
-<a class="cbtn call" href="tel:+201129060697"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z" fill="currentColor"/></svg><span id="tCall"></span></a>
-<a class="cbtn wa" href="https://wa.me/201129060697" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8a11.6 11.6 0 0 1-4.5-4c-.4-.5-1-1.6-1-2.7s.6-1.7.8-1.9.5-.3.6-.3h.5c.2 0 .4 0 .6.5l.8 1.9c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.2-.3.3-.1.6a8.7 8.7 0 0 0 1.6 2 7.9 7.9 0 0 0 2.3 1.4c.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.8.9c.3.1.4.2.5.3.1.1.1.6-.1 1.2z" fill="currentColor"/></svg><span id="tWa"></span></a>
-</div>
+<div class="ctext"><h2 id="cTitle"></h2><a class="cnum" dir="ltr" href="tel:+201129060697" style="text-decoration:none">0112 906 0697</a></div>
+<div class="cbtns"><a class="cbtn call" href="tel:+201129060697"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z" fill="currentColor"/></svg><span id="tCall"></span></a><a class="cbtn wa" href="https://wa.me/201129060697" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8a11.6 11.6 0 0 1-4.5-4c-.4-.5-1-1.6-1-2.7s.6-1.7.8-1.9.5-.3.6-.3h.5c.2 0 .4 0 .6.5l.8 1.9c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.2-.3.3-.1.6a8.7 8.7 0 0 0 1.6 2 7.9 7.9 0 0 0 2.3 1.4c.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.8.9c.3.1.4.2.5.3.1.1.1.6-.1 1.2z" fill="currentColor"/></svg><span id="tWa"></span></a></div>
 </section>
 </main>
 <footer><span id="foot"></span><a class="teamlink" href="/admin"><svg width="12" height="12" viewBox="0 0 14 14" aria-hidden="true"><rect x="2" y="6" width="10" height="7" rx="2" fill="currentColor"/><path d="M4.5 6V4.5a2.5 2.5 0 0 1 5 0V6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span id="tTeam"></span></a></footer>
